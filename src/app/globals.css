@@ -150,3 +150,34 @@
         font-family: 'Helvetica', 'Arial', sans-serif !important;
     }
 }
+
+/* Styles pour le panier avec badge vert */
+.cart-icon-wrapper {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.3s;
+}
+
+/* Le badge rond vert de votre capture */
+.cart-badge-green {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: #63ab54; /* Le vert exact de votre image */
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #1B4D3E; /* Pour le détacher du fond sombre */
+}
+
+.cart-icon-white {
+    font-size: 1.5rem;
+}

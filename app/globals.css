@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+
+/* Optional animation plugin if you actually use tailwindcss-animate */
+/* If you don't have it installed, delete this line */
+@plugin 'tailwindcss-animate';
+
+/* Remove @custom-variant dark – not needed for standard dark mode */
+
+/* HELVETICA FONT FOR ENTIRE SITE */
+@theme {
+    --font-sans: 'Helvetica', 'Arial', sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* 1) Raw CSS variables for light & dark */
+:root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 142 72% 29%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 24 95% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 142 72% 29%;
+    --radius: 0.75rem;
+}
+
+.dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 142 72% 29%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 24 95% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 142 72% 29%;
+}
+
+/* 2) Tailwind v4 @theme: map CSS vars into tokens Tailwind can use */
+@theme {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* 3) Base styles */
+@layer base {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        border-color: hsl(var(--border));
+        font-family: 'Helvetica', 'Arial', sans-serif; /* Force Helvetica everywhere */
+    }
+
+    html,
+    body {
+        max-width: 100vw;
+        overflow-x: hidden;
+        width: 100%;
+        font-family: 'Helvetica', 'Arial', sans-serif; /* Double ensure */
+    }
+
+    body {
+        background-color: hsl(var(--background));
+        color: hsl(var(--foreground));
+        font-family: 'Helvetica', 'Arial', sans-serif; /* Triple ensure */
+        -webkit-font-smoothing: antialiased; /* Better rendering on Mac */
+        -moz-osx-font-smoothing: grayscale; /* Better rendering on Firefox */
+    }
+
+    /* Ensure containers stay within bounds */
+    .container,
+    .mx-auto,
+    .max-w-6xl,
+    .max-w-7xl,
+    .max-w-5xl {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Override any other font classes that might sneak in */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    span,
+    a,
+    li,
+    button,
+    input,
+    textarea,
+    select,
+    label,
+    div,
+    section,
+    article,
+    header,
+    footer,
+    nav,
+    main {
+        font-family: 'Helvetica', 'Arial', sans-serif !important;
+    }
+}
+
+/* Styles pour le panier avec badge vert */
+.cart-icon-wrapper {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.3s;
+}
+
+/* Le badge rond vert de votre capture */
+.cart-badge-green {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: #63ab54; /* Le vert exact de votre image */
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #1B4D3E; /* Pour le détacher du fond sombre */
+}
+
+.cart-icon-white {
+    font-size: 1.5rem;
+}

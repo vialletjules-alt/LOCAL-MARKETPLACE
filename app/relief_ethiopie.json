@@ -1,0 +1,22 @@
+{
+    "version": 8,
+    "sources": {
+        "terrain": {
+            "type": "raster",
+            "tiles": [
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}"
+            ],
+            "tileSize": 256
+        }
+    },
+    "layers": [
+        {
+            "id": "relief-layer",
+            "type": "raster",
+            "source": "terrain",
+            "paint": {
+                "raster-contrast": 0.1
+            }
+        }
+    ]
+}

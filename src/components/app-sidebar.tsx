@@ -3,7 +3,11 @@
 import * as React from 'react';
 
 import { Index } from '@/__registry__';
-import { NavUser } from '@/registry/new-york-v4/blocks/sidebar-07/components/nav-user';
+// --- 1. IMPORT DU TRIGGER ICI ---
+// Assurez-vous que le chemin correspond bien à l'emplacement de votre fichier
+import AgroProfileTrigger from '@/app/AgroProfileTrigger/page';
+// Nous n'avons plus besoin de NavUser car nous le remplaçons par votre Trigger
+// import { NavUser } from '@/registry/new-york-v4/blocks/sidebar-07/components/nav-user';
 import { TeamSwitcher } from '@/registry/new-york-v4/blocks/sidebar-07/components/team-switcher';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/registry/new-york-v4/ui/collapsible';
 import { Label } from '@/registry/new-york-v4/ui/label';
@@ -219,9 +223,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                     </SidebarMenu>
                 </SidebarGroup>
             </SidebarContent>
+
+            {/* --- 2. MODIFICATION DU FOOTER --- */}
             <SidebarFooter>
-                <NavUser user={data.user} />
+                {/* On centre le trigger pour qu'il soit beau même quand la sidebar est repliée */}
+                <div className='flex w-full items-center justify-center p-2'>
+                    <AgroProfileTrigger />
+                </div>
             </SidebarFooter>
+
             <SidebarRail />
         </Sidebar>
     );

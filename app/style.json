@@ -1,0 +1,41 @@
+{
+    "version": 8,
+    "name": "Correction Végétation & Relief",
+    "center": [
+        40.93,
+        10.54
+    ],
+    "zoom": 6.5,
+    "sources": {
+        "satellite-tiles": {
+            "type": "raster",
+            "tiles": [
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+            ],
+            "tileSize": 256,
+            "attribution": "Esri, Maxar"
+        }
+    },
+    "layers": [
+        {
+            "id": "background",
+            "type": "background",
+            "paint": {
+                "background-color": "#0a0a0a"
+            }
+        },
+        {
+            "id": "satellite-layer",
+            "type": "raster",
+            "source": "satellite-tiles",
+            "paint": {
+                "raster-saturation": 0.3,
+                "raster-contrast": 0.35,
+                "raster-hue-rotate": 25,
+                "raster-brightness-min": 0,
+                "raster-brightness-max": 0.85,
+                "raster-opacity": 1
+            }
+        }
+    ]
+}
